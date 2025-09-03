@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker</title>
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+	crossorigin="anonymous">
+<style>
+/* Reset styles */
+body, h1, h2, p, ul, li, input, button {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	background-color: #f4f4f9;
+	color: #333;
+	line-height: 1.6;
+}
+
+.container {
+	max-width: 800px;
+	margin: 50px auto;
+	padding: 20px;
+	background: #ffffff;
+	border-radius: 8px;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+	text-align: center;
+	margin-bottom: 20px;
+}
+
+.balance {
+	background: #f8f9fa;
+	border: 2px solid #dee2e6;
+	padding: 15px;
+	text-align: center;
+	border-radius: 5px;
+	margin-bottom: 20px;
+}
+
+.income-expense {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 20px;
+}
+
+.income, .expense {
+	flex: 1;
+	margin: 0 10px;
+	padding: 15px;
+	text-align: center;
+	border-radius: 5px;
+	color: white;
+}
+
+.income {
+	background: #28a745;
+}
+
+.expense {
+	background: #dc3545;
+}
+
+.transaction-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.transaction-list li {
+	background: #f8f9fa;
+	margin: 10px 0;
+	padding: 15px;
+	display: flex;
+	justify-content: space-between;
+	border-radius: 5px;
+	border-left: 5px solid #28a745;
+}
+
+.transaction-list li.expense {
+	border-left-color: #dc3545;
+}
+
+.form {
+	margin-top: 20px;
+}
+
+.form label {
+	display: block;
+	margin-bottom: 5px;
+	font-weight: bold;
+}
+
+.form input, .form button {
+	width: 100%;
+	padding: 10px;
+	margin-bottom: 10px;
+	border-radius: 5px;
+	border: 1px solid #ced4da;
+}
+
+.form button {
+	background: #007bff;
+	color: white;
+	cursor: pointer;
+}
+
+.form button:hover {
+	background: #0056b3;
+}
+
+/* nav section */
+.topnav {
+	background-color: #333;
+	overflow: hidden;
+}
+
+/* Style the links inside the navigation bar */
+.topnav a {
+	float: left;
+	color: #f2f2f2;
+	text-align: center;
+	padding: 14px 16px;
+	text-decoration: none;
+	font-size: 17px;
+}
+
+/* Change the color of links on hover */
+.topnav a:hover {
+	background-color: #ddd;
+	color: black;
+}
+
+/* Add a color to the active/current link */
+.topnav a.active {
+	background-color: #04AA6D;
+	color: white;
+}
+</style>
+</head>
+
+<body>
+	<div class="container">
+		<h1>Expense Tracker</h1>
+
+		<div class="topnav">
+			<a href="index2.html">Add Expense</a> <a href="tracker.html">Track
+				Expense</a>
+		</div>
+
+		<br> Days: <select class="form-select" id="days"
+			aria-label="Default select example">
+			<option selected>Select Days</option>
+			<option value="1">1 day</option>
+			<option value="10">10 days</option>
+			<option value="30">30 days</option>
+		</select> <br> Type: <select class="form-select" id="category"
+			aria-label="Default select example">
+			<option selected>select Type</option>
+			<option value="All">All</option>
+			<option value="Credit">Credit</option>
+			<option value="Debit">Debit</option>
+		</select> <br>
+		<button type="button" id="showData" class="btn btn-outline-danger">Show
+			Transactions</button>
+			
+			<br>
+			<br>
+
+		<div id="results">
+
+			<h2>Transactions</h2>
+
+			<!-- Table to display the fetched data -->
+			
+
+
+			<table class="table table-striped" id="expensesTable"  >
+				<thead>
+					<tr>
+						<th scope="col">Type</th>
+						<th scope="col">Amount</th>		
+						<th scope="col">Date</th>
+						<th scope="col">Category</th>
+						<th scope="col">Description</th>
+					</tr>
+				</thead>
+				<tbody>
+
+				</tbody>
+			</table>
+
+		</div>
+	</div>
+
+
+
+	<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+		integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+		crossorigin="anonymous"></script>
+	<script
+		src="https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js"
+		integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+		crossorigin="anonymous"></script>
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.min.js"
+		integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+		crossorigin="anonymous"></script>
+	<script>
+      // Basic JavaScript for dynamic behavior can be added here later.
+		/* 
+		SHOW DATA  BUTTON FUNCTION
+		----------- */
+		// Base URL for the backend
+        
+
+        // Add event listener to the button
+        document.getElementById('showData').addEventListener('click', async () => {
+            // Get query parameter values from input fields
+            const category = document.getElementById('category').value;
+            const days = document.getElementById('days').value;
+
+        
+            try {
+            	// Construct the full URL
+                const baseUrl = 'http://localhost:8090/v1/expense';
+                const api = `${baseUrl}?type=${category}&days=${days}`;
+                console.log('Request URL:', api); // Debugging
+               
+                    // Send GET request
+                    const response = await fetch(api, {
+                        method: 'GET', // HTTP method
+                        headers: {
+                            'Content-Type': 'application/json', // Specify the content type
+                        },
+                    });
+
+                    // Check if the response is successful
+                    if (response.ok) {
+                        // Parse the JSON response
+                        const expenses = await response.json();
+                        populateTable(expenses);
+                        console.log('Expenses:', expenses); // Log the response data
+                    } else {
+                        console.error('Failed to fetch expenses. Status:', response.status);
+                    }
+                } catch (error) {
+                    console.error('Error occurred while fetching expenses:', error);
+                }
+               
+            
+        });
+      
+      
+     // Function to populate the table with fetched data
+        function populateTable(expenses) {
+            const tableBody = document.getElementById('expensesTable').querySelector('tbody');
+            tableBody.innerHTML = ''; // Clear existing rows
+
+            if (!expenses || expenses.length === 0) {
+                const noDataRow = document.createElement('tr');
+                noDataRow.innerHTML = '<td colspan="4">No expenses found.</td>';
+                tableBody.appendChild(noDataRow);
+                return;
+            }
+
+            // Create a new row for each expense
+            expenses.forEach(expense => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                	<td>${expense.type}</td>
+                    <td>${expense.amount}</td>
+                    <td>${new Date(expense.createdOn).toLocaleDateString()}</td>
+                    <td>${expense.category}</td>
+                    <td>${expense.notes}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+       
+     }
+        
+
+    </script>
+</body>
+
+</html>

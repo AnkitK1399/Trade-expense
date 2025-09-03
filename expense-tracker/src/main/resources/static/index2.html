@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker</title>
+
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+	integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+	crossorigin="anonymous">
+<style>
+/* Reset styles */
+body, h1, h2, p, ul, li, input, button {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	background-color: #f4f4f9;
+	color: #333;
+	line-height: 1.6;
+}
+
+.container {
+	max-width: 800px;
+	margin: 50px auto;
+	padding: 20px;
+	background: #ffffff;
+	border-radius: 8px;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+	text-align: center;
+	margin-bottom: 20px;
+}
+
+.balance {
+	background: #f8f9fa;
+	border: 2px solid #dee2e6;
+	padding: 15px;
+	text-align: center;
+	border-radius: 5px;
+	margin-bottom: 20px;
+}
+
+.income-expense {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 20px;
+}
+
+.income, .expense {
+	flex: 1;
+	margin: 0 10px;
+	padding: 15px;
+	text-align: center;
+	border-radius: 5px;
+	color: white;
+}
+
+.income {
+	background: #28a745;
+}
+
+.expense {
+	background: #dc3545;
+}
+
+.transaction-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.transaction-list li {
+	background: #f8f9fa;
+	margin: 10px 0;
+	padding: 15px;
+	display: flex;
+	justify-content: space-between;
+	border-radius: 5px;
+	border-left: 5px solid #28a745;
+}
+
+.transaction-list li.expense {
+	border-left-color: #dc3545;
+}
+
+.form {
+	margin-top: 20px;
+}
+
+.form label {
+	display: block;
+	margin-bottom: 5px;
+	font-weight: bold;
+}
+
+.form input, .form button {
+	padding: 10px;
+	margin-bottom: 10px;
+	border-radius: 5px;
+	border: 1px solid #ced4da;
+}
+
+/* nav section */
+.topnav {
+	background-color: #333;
+	overflow: hidden;
+}
+
+/* Style the links inside the navigation bar */
+.topnav a {
+	float: left;
+	color: #f2f2f2;
+	text-align: center;
+	padding: 14px 16px;
+	text-decoration: none;
+	font-size: 17px;
+}
+
+/* Change the color of links on hover */
+.topnav a:hover {
+	background-color: #ddd;
+	color: black;
+}
+
+/* Add a color to the active/current link */
+.topnav a.active {
+	background-color: #04AA6D;
+	color: white;
+}
+
+/*------------------------------------dropdown-----------*/
+</style>
+</head>
+
+<body>
+	<div class="container">
+		<h1>Expense Tracker</h1>
+
+		<table class="table">
+			<thead class="thead-dark">
+				<tr>
+					<th scope="col"><a href="index2.html">Add Expense</a></th>
+					<th scope="col"><a href="tracker.html">Track Expense</a></th>
+				</tr>
+			</thead>
+		</table>
+
+		<div class="dropdown show">
+			<a class="btn btn-primary dropdown-toggle" href="#" role="button"
+				id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true"
+				aria-expanded="false"> Select modes: </a>
+
+			<div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+				<a class="dropdown-item" href="#" onclick="btn_click_credit()">Credit</a>
+				<a class="dropdown-item" href="#" onclick="btn_click_debit()">Debit</a>
+
+			</div>
+		</div>
+
+
+		<!-- Transaction List -->
+		<ul class="transaction-list" id="transaction-list">
+			<!-- Transactions will be dynamically added here -->
+		</ul>
+
+		<!-- Add Transaction Form -->
+		<div class="form">
+
+
+			<div id="creditContainer" style="display: none;">
+				<h>Enter Credit Details</h>
+				<label for="amount">Amount</label> <input type="number"
+					id="amount_credit" placeholder="Enter amount"> <label
+					for="text">Description</label> <input type="text" id="text_credit"
+					placeholder="Enter description"> <br>
+				<button id="addTransaction_credit" class="btn btn-outline-primary">Add
+					Transaction</button>
+			</div>
+
+			<div id="debitContainer" style="display: none;">
+				<h>Enter Debit Details</h>
+				<label for="amount">Amount</label> <input type="number"
+					id="amount_debit" placeholder="Enter amount"> <label
+					for="text">Description</label> <input type="text" id="text_debit"
+					placeholder="Enter description"> <label for="text">Category</label>
+
+
+
+				<select class="form-select" id="category"
+					aria-label="Default select example">
+					<option selected>select Category</option>
+					<option value="Food">Food</option>
+					<option value="Travelling">Traveling</option>
+					<option value="others">others</option>
+				</select> <br> <br>
+
+				<button id="addTransaction_debit" class="btn btn-outline-primary">Add
+					Transaction</button>
+			</div>
+
+
+		</div>
+	</div>
+	<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+		integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+		crossorigin="anonymous"></script>
+	<script
+		src="https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js"
+		integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+		crossorigin="anonymous"></script>
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.min.js"
+		integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+		crossorigin="anonymous"></script>
+	<script>
+		// Basic JavaScript for dynamic behavior can be added here later.
+		function btn_click() {
+			var T = document.getElementById("btncont");
+			T.style.display = "block";
+		}
+
+		function btn_click_credit() {
+			var T = document.getElementById("creditContainer");
+			T.style.display = "block";
+
+			var T = document.getElementById("debitContainer");
+			T.style.display = "none";
+		}
+
+		function btn_click_debit() {
+			var T = document.getElementById("debitContainer");
+			T.style.display = "block";
+
+			var T = document.getElementById("creditContainer");
+			T.style.display = "none";
+
+		}
+		const BASE_URL = 'http://localhost:8090/v1/expense';
+		/* 
+		CREDIT BUTTON FUNCTION
+		----------- */
+		document.getElementById('addTransaction_credit').addEventListener('click', async (event) => {
+            event.preventDefault(); // Prevent page reload
+
+            const expense = {
+                amount: parseFloat(document.getElementById('amount_credit').value),
+                createdOn: new Date().toISOString(),
+                type: 'Credit',
+                notes: (document.getElementById('text_credit').value),
+            };
+            console.log(expense);
+            try {
+                const response = await fetch(BASE_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(expense)
+                });
+
+                if (response.ok) {
+                    alert('Expense added successfully!');
+                    // document.getElementById('addTransaction_credit').reset();
+                } else {
+                    alert('Failed to add expense!');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+		});
+		
+		
+		/* 
+		DEBIT BUTTON FUNCTION
+		----------- */
+		document.getElementById('addTransaction_debit').addEventListener('click', async (event) => {
+            event.preventDefault(); // Prevent page reload
+
+            const expense = {
+                amount: parseFloat(document.getElementById('amount_debit').value),
+                notes:(document.getElementById('text_debit').value),
+                type: 'Debit',
+                createdOn: new Date().toISOString(),
+                category:(document.getElementById('category').value)
+                
+               
+            };
+            console.log(expense);
+            try {
+                const response = await fetch(BASE_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(expense)
+                });
+
+                if (response.ok) {
+                    alert('Expense added successfully!');
+                    // document.getElementById('addTransaction_credit').reset();
+                } else {
+                    alert('Failed to add expense!');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+            
+		});
+		
+		
+		
+		
+		
+	</script>
+
+
+</body>
+
+</html>
